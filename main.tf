@@ -3,7 +3,7 @@
 # Bulk-manages the Cato SDP Static IP Allocation (sdpStaticIpAllocation) policy from one JSON
 # export produced by `catocli export ssia_rules`:
 #   sections[] / rules[] / rules_in_sections[] - flat policy, no sub-policies.
-# cato_bulk_ssia_move_rule applies ordering and republishes.
+# cato_bulk_sdp_static_ip_allocation_move_rule applies ordering and republishes.
 # Rule fields: ip (static IP), source.user (single user ref).
 
 locals {
@@ -106,7 +106,7 @@ resource "cato_sdp_static_ip_allocation_rule" "rules" {
 }
 
 # Ordering + republish on changes.
-resource "cato_bulk_ssia_move_rule" "all_ssia_rules" {
+resource "cato_bulk_sdp_static_ip_allocation_move_rule" "all_ssia_rules" {
   depends_on = [cato_sdp_static_ip_allocation_section.sections, cato_sdp_static_ip_allocation_rule.rules]
 
   section_data = local.move_section_data

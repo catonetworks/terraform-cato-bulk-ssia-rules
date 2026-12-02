@@ -7,7 +7,7 @@
 
 Bulk-manages the Cato **SDP Static IP Allocation (sdpStaticIpAllocation)** policy from a single
 JSON export: sections and rules (flat policy - no sub-policies exist for this
-type), with ordering and publishing via `cato_bulk_ssia_move_rule`.
+type), with ordering and publishing via `cato_bulk_sdp_static_ip_allocation_move_rule`.
 
 ## Usage
 
@@ -63,7 +63,7 @@ Given a `rules_in_sections` entry like:
 ```
 
 the module places `"My SSIA Rule"` as the first rule inside `"My SSIA Section"`,
-and `cato_bulk_ssia_move_rule.all_ssia_rules` republishes the policy with that
+and `cato_bulk_sdp_static_ip_allocation_move_rule.all_ssia_rules` republishes the policy with that
 section/rule ordering (`section_index`, `index_in_section`) applied. Rows with
 `section_name: ""` have no managed section to order within - they're excluded
 from the move resource and surfaced via the `unordered_rules` output instead;
@@ -156,7 +156,7 @@ import {
 }
 ```
 
-`cato_bulk_ssia_move_rule` is plan-time orchestration - it republishes the
+`cato_bulk_sdp_static_ip_allocation_move_rule` is plan-time orchestration - it republishes the
 whole policy on every apply and has no persisted object of its own to
 import, so it never appears in `migration.tf`. Same for the optional
 `cato_sdp_static_ip_allocation_policy` enable/disable toggle: it's a
@@ -196,7 +196,7 @@ before the import happens.
 ```bash
 catocli import ssia_rules_to_tf config_data/all_ssia_rules_and_sections.json \
   --module-name module.ssia_rules --auto-approve
-terraform plan   # expect: only cato_bulk_ssia_move_rule to add
+terraform plan   # expect: only cato_bulk_sdp_static_ip_allocation_move_rule to add
 ```
 
 **Parameters:**
@@ -261,7 +261,7 @@ Management Application, you can restore to the last known good state:
 - Run applies with `-parallelism=1` when several module instances share an
   account.
 - Only `cato_sdp_static_ip_allocation_rule`/`cato_sdp_static_ip_allocation_section`
-  support import; `cato_bulk_ssia_move_rule` and the
+  support import; `cato_bulk_sdp_static_ip_allocation_move_rule` and the
   `cato_sdp_static_ip_allocation_policy` toggle are outside the JSON-driven
   import flow (see above).
 
@@ -295,7 +295,7 @@ output "quick_reference" {
 
 # Rows that could not be placed in the ordering resource
 output "ordering_gaps" {
-  description = "rules_in_sections rows excluded from cato_bulk_ssia_move_rule"
+  description = "rules_in_sections rows excluded from cato_bulk_sdp_static_ip_allocation_move_rule"
   value       = module.ssia_rules.unordered_rules
 }
 
@@ -347,7 +347,7 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [cato_bulk_ssia_move_rule.all_ssia_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_ssia_move_rule) | resource |
+| [cato_bulk_sdp_static_ip_allocation_move_rule.all_ssia_rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/bulk_ssia_move_rule) | resource |
 | [cato_sdp_static_ip_allocation_policy.policy](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/sdp_static_ip_allocation_policy) | resource |
 | [cato_sdp_static_ip_allocation_rule.rules](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/sdp_static_ip_allocation_rule) | resource |
 | [cato_sdp_static_ip_allocation_section.sections](https://registry.terraform.io/providers/catonetworks/cato/latest/docs/resources/sdp_static_ip_allocation_section) | resource |
